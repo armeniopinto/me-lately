@@ -12,7 +12,8 @@ mkdirSync(out, { recursive: true })
 let browser
 for (const channel of ['msedge', 'chrome']) {
   try {
-    browser = await chromium.launch({ channel })
+    // BROWSER_ARGS lets a run map the live host to an IP when local DNS lags.
+    browser = await chromium.launch({ channel, args: process.env.BROWSER_ARGS ? [process.env.BROWSER_ARGS] : [] })
     break
   } catch {}
 }

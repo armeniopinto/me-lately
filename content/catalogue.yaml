@@ -1,0 +1,128 @@
+# Me, Lately: wording and experience catalogue
+#
+# This file holds the words people see in the app. You can edit it on GitHub
+# (open the file, click the pencil, change the text, "Commit changes").
+# The site rebuilds itself in about two minutes.
+#
+# Rules for editing:
+#   - Change the text after a colon. Keep the quotes if a line has them.
+#   - Do not change an "id". Past entries are stored against it.
+#   - If the meaning of an experience or the scale changes, add a new id or a
+#     new scale version instead, so old and new answers never mix.
+#   - Status values: draft, in review, approved, changes requested, retired.
+#     Nothing here has been clinically reviewed yet, so everything is draft.
+
+version: 1
+
+# The daily question under each experience. "a" is used by default.
+# "b" can be switched on in Settings > For testing, to compare the two.
+prompt:
+  status: draft
+  a: "How much did this affect your day?"
+  b: "How much did this get in your way?"
+
+# The impact scale. Stored values 0-3 must keep the same meaning forever.
+scale:
+  version: 1
+  status: draft
+  levels:
+    - value: 0
+      label: "None"
+      meaning: "No impact"
+    - value: 1
+      label: "A little"
+      meaning: "Noticeable, little interruption"
+    - value: 2
+      label: "Some"
+      meaning: "Changed part of my day"
+    - value: 3
+      label: "A lot"
+      meaning: "Disrupted much of my day"
+
+# Experiences people can choose to track (up to five at a time).
+#   label:   shown above the rating
+#   short:   used at the start of a sentence ("Sleep affected you on...")
+#   lower:   used mid-sentence ("No sleep ratings in this period.")
+#   hint:    optional help shown under the label
+#   starter: shown ticked when someone first sets up
+#   sensitive: never ticked automatically; listed under "More personal"
+experiences:
+  - id: sleep
+    label: "Sleep disruption"
+    short: "Sleep"
+    lower: "sleep"
+    hint: "Think about the night that ended this morning."
+    starter: true
+    status: draft
+  - id: hot-flushes
+    label: "Hot flushes"
+    short: "Hot flushes"
+    lower: "hot flushes"
+    starter: true
+    status: draft
+  - id: concentration
+    label: "Difficulty concentrating"
+    short: "Concentration"
+    lower: "concentration"
+    starter: true
+    status: draft
+  - id: night-sweats
+    label: "Night sweats"
+    short: "Night sweats"
+    lower: "night sweats"
+    hint: "Think about the night that ended this morning."
+    status: draft
+  - id: tiredness
+    label: "Tiredness"
+    short: "Tiredness"
+    lower: "tiredness"
+    status: draft
+  - id: memory
+    label: "Memory difficulties"
+    short: "Memory"
+    lower: "memory"
+    status: draft
+  - id: low-mood
+    label: "Low mood"
+    short: "Low mood"
+    lower: "low mood"
+    status: draft
+  - id: anxiety
+    label: "Anxiety"
+    short: "Anxiety"
+    lower: "anxiety"
+    status: draft
+  - id: irritability
+    label: "Irritability"
+    short: "Irritability"
+    lower: "irritability"
+    status: draft
+  - id: headaches
+    label: "Headaches"
+    short: "Headaches"
+    lower: "headaches"
+    status: draft
+  - id: joints
+    label: "Joint discomfort"
+    short: "Joint discomfort"
+    lower: "joint discomfort"
+    status: draft
+  - id: vaginal-dryness
+    label: "Vaginal dryness"
+    short: "Vaginal dryness"
+    lower: "vaginal dryness"
+    sensitive: true
+    status: draft
+  - id: urinary
+    label: "Urinary symptoms"
+    short: "Urinary symptoms"
+    lower: "urinary symptoms"
+    sensitive: true
+    status: draft
+
+# Optional prompts people can add to their appointment questions.
+# Nothing is added unless the person taps it.
+questionPrompts:
+  - "What else could explain these changes?"
+  - "What options could we discuss?"
+  - "What would be useful to record before we meet again?"
